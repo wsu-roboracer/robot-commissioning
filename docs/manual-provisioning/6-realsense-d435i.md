@@ -256,11 +256,11 @@ To install the modules, run:
 
 ```sh
 sudo cp /usr/src/kernel/kernel-jammy-src/drivers/media/usb/uvc/uvcvideo.ko "/lib/modules/$(uname -r)/kernel/drivers/media/usb/uvc/uvcvideo.ko"
-sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/accel/hid-sensor-accel-3d.ko "/lib/modules/$(uname" -r)/kernel/drivers/iio/accel/hid-sensor-accel-3d.ko
-sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko "/lib/modules/$(uname" -r)/kernel/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko
-sudo cp /usr/src/kernel/kernel-jammy-src/drivers/hid/hid-sensor-hub.ko /lib/modules/$(uname "-r)/kernel/drivers/hid/hid-sensor-hub.ko"
-sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko "/lib/modules/$(uname" -r)/kernel/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko
-sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/gyro/hid-sensor-gyro-3d.ko "/lib/modules/$(uname" -r)/kernel/drivers/iio/gyro/hid-sensor-gyro-3d.ko
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/accel/hid-sensor-accel-3d.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/accel/hid-sensor-accel-3d.ko"
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko""
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/hid/hid-sensor-hub.ko "/lib/modules/$(uname -r)/kernel/drivers/hid/hid-sensor-hub.ko"
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko"
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/gyro/hid-sensor-gyro-3d.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/gyro/hid-sensor-gyro-3d.ko"
 ```
 
 then depmod:
@@ -282,12 +282,12 @@ curl -sSf https://librealsense.realsenseai.com/Debian/librealsenseai.asc | \
 gpg --dearmor | sudo tee /etc/apt/keyrings/librealsenseai.gpg > /dev/null
 ```
 
-- Add the server to the list of repositories:
+Add the server to the list of repositories:
 
 ```sh
 echo "deb [signed-by=/etc/apt/keyrings/librealsenseai.gpg] https://librealsense.realsenseai.com/Debian/apt-repo `lsb_release -cs` main" | \
 sudo tee /etc/apt/sources.list.d/librealsense.list
-sudo apt-get update
+sudo apt update
 ```
 
 Install the RealSense SDK 2.0:

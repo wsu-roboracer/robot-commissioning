@@ -38,11 +38,9 @@ sudo nmcli c mod turtlebot_network ipv4.dns 192.168.1.1
 
 ## Remote Desktop
 
-### NoMachine (Deprecated):
+### NoMachine:
 
 NoMachine server 10 and later require a license. We can use an older version
 of NoMachine server to continue using a free version. Older versions are not
 hosted by NoMachine, but you can find an older, free version in this repo at
 `assets/nomachine.deb`. Install it with `sudo dpkg -i nomachine.deb`.
-
-### TODO: FIND ALTERNATIVE

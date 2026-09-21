@@ -11,3 +11,7 @@ Follow the instructions to manually set up a new robot:
 7. [OpenCV](./7-opencv.md)
 8. [RealSense ROS](./8-realsense-ros.md)
 9. [SLAM](./9-slam.md)
+
+Instructions were largely pulled from [Weber's
+documentation](https://weber-agv.github.io/f1tenth_coursekit/) and from [the
+official RoboRacer documentation](https://roboracer.ai/build).

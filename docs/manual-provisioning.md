@@ -49,7 +49,7 @@ sudo nmcli c mod turtlebot_network ipv4.dns 192.168.1.1
 
 Replace `XX` with the robot number.
 
-### VESC:
+## VESC:
 
 VESC is through USB, udev rule to help linux create persistant symlink
 
@@ -59,7 +59,7 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-### LIDAR:
+## LIDAR:
 
 LIDAR connects over ethernet, create connection w/ NetworkManager
 
@@ -68,9 +68,9 @@ sudo nmcli connection add type ethernet con-name Hokuyo ifname enP8p1s0 ipv4.add
 if ! grep -Fqx 'alias lidar="ping 192.168.0.10"' "$HOME/.bashrc"; then '"'echo 'alias lidar="ping 192.168.0.10"' >> "$HOME/.bashrc"; fi;
 ```
 
-### Driver Stack:
+## Driver Stack:
 
-#### Install ROS
+### Install ROS
 
 Follow https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html
 until "Install ROS 2 Packages":
@@ -88,7 +88,7 @@ sudo apt install ros-humble-ros-base ros-dev-tools
 if ! grep -Fqx 'source /opt/ros/humble/setup.bash' "$HOME/.bashrc"; then echo 'source /opt/ros/humble/setup.bash' >> "$HOME/.bashrc"; fi;
 ```
 
-#### Install rosdep
+### Install rosdep
 
 https://docs.ros.org/en/humble/Installation/Alternatives/Ubuntu-Install-Binary.html#installing-and-initializing-rosdep
 
@@ -97,7 +97,7 @@ sudo apt install -y python3-rosdep
 rosdep update
 ```
 
-#### Setup F1TENTH Driver Stack
+### Setup F1TENTH Driver Stack
 
 https://f1tenth.readthedocs.io/en/main/getting_started/firmware/drive_workspace.html#installing-the-f1tenth-driver-stack
 
@@ -129,56 +129,81 @@ colcon build --symlink-install
 
 TODO: Shorten these steps into what is strictly needed.
 
-### Calibration:
+## Calibration:
 
 Probably won't be able to do in script, but look into it.
 
 Our documentation seems very incomplete, look at the official roboracer docs
 for more info.
 
-### Remote Desktop
+## Remote Desktop
 
-#### NoMachine (Deprecated):
+### NoMachine (Deprecated):
 
 NoMachine server 10 and later require a license. We can use an older version
 of NoMachine server to continue using a free version. Older versions are not
 hosted by NoMachine, but you can find an older, free version in this repo at
 `assets/nomachine.deb`. Install it with `sudo dpkg -i nomachine.deb`.
 
-#### TODO: FIND ALTERNATIVE
+### TODO: FIND ALTERNATIVE
 
-### Realsense D435i
-
-The "Build the Modules:" step fails, due to kernel version mismatch (script
-expects 5.15.148-tegra, we're on 5.15.199-tegra)
-
-"Install librealsense" needs updated: see
-https://github.com/realsenseai/librealsense/blob/master/doc/distribution_linux.md#installing-the-packages
+## Realsense D435i
 
 All of the steps at
 https://weber-agv.github.io/f1tenth_coursekit/setup/info_realsense_d435i.html
-appear to work, although we can probably strip this down. (Check pre-built
-image + modules into repo?)
+appear to work up to "Build the Modules".
 
-Already has a script, can call script from script.
+The "Build the Modules:" step fails, due to kernel version mismatch (script
+expects 5.15.148-tegra, we're on 5.15.199-tegra). Instructions for manually
+building is here:
+https://github.com/jetsonhacks/jetson-orin-librealsense/blob/main/build/Build_librealsense.md.
+Apply patches, run
+`~/jetson-orin-kernel-builder/scripts/make_kernel_modules.sh`.
 
-Currently has a GUI part, see if this can be automated:
-- This configures the kernel building configuration, which we can likely just
-  keep in the repo and put in the right place when needed: `"$HOME/.config"`
-  or `"/usr/src/kernel/kernel-jammy-src/.config"`?
+To install the modules:
+```sh
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/media/usb/uvc/uvcvideo.ko /lib/modules/5.15.199-tegra/kernel/drivers/media/usb/uvc/uvcvideo.ko
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/accel/hid-sensor-accel-3d.ko /lib/modules/5.15.199-tegra/kernel/drivers/iio/accel/hid-sensor-accel-3d.ko
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko /lib/modules/5.15.199-tegra/kernel/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/hid/hid-sensor-hub.ko /lib/modules/5.15.199-tegra/kernel/drivers/hid/hid-sensor-hub.ko
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko /lib/modules/5.15.199-tegra/kernel/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/gyro/hid-sensor-gyro-3d.ko /lib/modules/5.15.199-tegra/kernel/drivers/iio/gyro/hid-sensor-gyro-3d.ko
+```
 
-See https://www.youtube.com/@JetsonHacks for more info
+"Install librealsense" needs updated: see
+https://github.com/realsensai/librealsense/blob/master/doc/distribution_linux.md#installing-the-packages
+for up-to-date instructions.
 
-### OpenCV
+```sh
+# Ensure the directory exists
+sudo mkdir -p /etc/apt/keyrings
 
-### Realsense ROS
+# Download and dearmor
+curl -sSf https://librealsense.realsenseai.com/Debian/librealsenseai.asc | \
+gpg --dearmor | sudo tee /etc/apt/keyrings/librealsenseai.gpg > /dev/null
+
+# Add the server to the list of repositories:
+echo "deb [signed-by=/etc/apt/keyrings/librealsenseai.gpg] https://librealsense.realsenseai.com/Debian/apt-repo `lsb_release -cs` main" | \
+sudo tee /etc/apt/sources.list.d/librealsense.list
+sudo apt-get update
+
+# Install packages:
+sudo aptt install librealsense2-utils
+sudo apt install librealsense2-dev
+```
+
+Instead of rebuilding the kernel and kernel modules everytime, it may be worth
+building it once and distributing that image to each machine.
+
+## OpenCV
+
+## Realsense ROS
 
 ros2-image-view to test camera is working, if it doesn't detect, check camera
 connections
 
-### SLAM
+## SLAM
 
-### Nav2
+## Nav2
 
 Not using Nav2, don't use
-

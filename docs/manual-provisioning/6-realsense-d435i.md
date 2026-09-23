@@ -257,7 +257,8 @@ To install the modules, run:
 ```sh
 sudo cp /usr/src/kernel/kernel-jammy-src/drivers/media/usb/uvc/uvcvideo.ko "/lib/modules/$(uname -r)/kernel/drivers/media/usb/uvc/uvcvideo.ko"
 sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/accel/hid-sensor-accel-3d.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/accel/hid-sensor-accel-3d.ko"
-sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko""
+sudo mkdir -p "/lib/modules/$(uname -r)/kernel/drivers/iio/common/hid-sensors/"
+sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/common/hid-sensors/hid-sensor-iio-common.ko"
 sudo cp /usr/src/kernel/kernel-jammy-src/drivers/hid/hid-sensor-hub.ko "/lib/modules/$(uname -r)/kernel/drivers/hid/hid-sensor-hub.ko"
 sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/common/hid-sensors/hid-sensor-trigger.ko"
 sudo cp /usr/src/kernel/kernel-jammy-src/drivers/iio/gyro/hid-sensor-gyro-3d.ko "/lib/modules/$(uname -r)/kernel/drivers/iio/gyro/hid-sensor-gyro-3d.ko"

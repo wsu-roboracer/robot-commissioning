@@ -39,7 +39,5 @@ pip install opencv-python
 Install dependencies
 
 ```sh
-sudo apt install libhdf5-dev
-sudo apt install libtesseract-dev
-sudo apt install libatlas-base-dev
+sudo apt install libhdf5-dev libtesseract-dev libatlas-base-dev
 ```

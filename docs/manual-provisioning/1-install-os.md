@@ -1,11 +1,11 @@
 # Installing OS
 
 - Install NVIDIA SDK Manager on Ubuntu host
-- https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/setup_bsp.html#option-2-nvidia-sdk-manager
+    - https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/setup_bsp.html#option-2-nvidia-sdk-manager
 - Create NVIDIA developer account
 - Login to the SDK Manager
-- Connect the Jetson to the machine with the USB C port and turn on the Jetson
-  in recovery mode by bridging pin 9 and pin 10
+- Connect the Jetson to the machine with the USB C port on the Jetson and turn
+  it on in recovery mode by bridging pin 9 and pin 10
 - Select "Jetson Orin Nano \[8GB developer kit version\]"
 - Unselect "Host Machine" so only the Jetson is selected
 - Select SDK version JetPack 6.2.3 for ROS Humble Hawksbill
@@ -18,6 +18,8 @@
 - Accept the terms and continue
 - When asked, set "OEM Configuration" to "Runtime" and "Storage Device" to
   NVMe
+- Once the flashing is finished, plug the Jetson into a display and follow the
+  on-display instructions.
 
 > **Resources**:
 >
@@ -30,10 +32,16 @@ In the GUI, select and enter the password for the network. To set the static
 IP, run (replacing `XX` with your robot number):
 
 ```sh
-sudo nmcli c mod turtlebot_network ipv4.method manual
 sudo nmcli c mod turtlebot_network ipv4.addresses 192.168.1.2XX/24
 sudo nmcli c mod turtlebot_network ipv4.gateway 192.168.1.1
 sudo nmcli c mod turtlebot_network ipv4.dns 192.168.1.1
+sudo nmcli c mod turtlebot_network ipv4.method manual
+```
+
+Then restart the network connection:
+
+```sh
+nmcli c down turtlebot_network && nmcli c up turtlebot_network
 ```
 
 ## Remote Desktop

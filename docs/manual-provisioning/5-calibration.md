@@ -1,9 +1,12 @@
 # Calibration:
 
 The user needs to be added to the `input` group in order to use a controller:
+
 ```sh
 sudo usermod -aG input "$USER"
 ```
+
+And then reboot.
 
 Instructions for calibrating can be found [at the official RoboRacer
 documentation](https://f1tenth.readthedocs.io/en/main/getting_started/driving/drive_calib_odom.html#)

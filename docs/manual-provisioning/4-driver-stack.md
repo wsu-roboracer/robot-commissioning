@@ -58,8 +58,7 @@ source /opt/ros/humble/setup.bash
 https://docs.ros.org/en/humble/Installation/Alternatives/Ubuntu-Install-Binary.html#installing-and-initializing-rosdep
 
 ```
-sudo apt install -y python3-rosdep
-rosdep update
+sudo apt install -y python3-rosdep python3-pip
 ```
 
 ## Setup F1TENTH Driver Stack
@@ -97,7 +96,8 @@ rosdep update
 
 ### Install missing dependencies
 
-Ensure the missing asio_cmake_module dependency is installed. Use rosdep to install all necessary dependencies for the vesc_driver package:
+Ensure the missing asio_cmake_module dependency is installed. Use rosdep to
+install all necessary dependencies for the vesc_driver package:
 
 ```sh
 rosdep install --from-paths src --ignore-src -r -y
@@ -108,12 +108,13 @@ rosdep install --from-paths src --ignore-src -r -y
 Verify that the required ROS 2 packages (io_context and asio_cmake_module) are installed:
 
 ```sh
-sudo apt update && sudo apt install ros-humble-io-context ros-humble-asio-cmake-module cuda-toolkit
+sudo apt update && sudo apt install ros-humble-io-context ros-humble-asio-cmake-module
 ```
 
 ### Build
 
 ```sh
+sudo apt install cuda-toolkit
 colcon build --symlink-install
 source ~/.bashrc
 ```

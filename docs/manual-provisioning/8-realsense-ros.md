@@ -56,8 +56,8 @@ Start the Camera Node with Run or Launch:
 
   ```sh
   ros2 run realsense2_camera realsense2_camera_node
-  ## or, with parameters, for example - temporal and spatial filters are enabled:
-  #ros2 run realsense2_camera realsense2_camera_node --ros-args -p enable_color:=false -p spatial_filter.enable:=true -p temporal_filter.enable:=true
+  # or, with parameters, for example - temporal and spatial filters are enabled:
+  ros2 run realsense2_camera realsense2_camera_node --ros-args -p enable_color:=false -p spatial_filter.enable:=true -p temporal_filter.enable:=true
   ```
 
 - Launch the realsense node:

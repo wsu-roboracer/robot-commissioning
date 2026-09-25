@@ -1,0 +1,54 @@
+# Installing OS
+
+- Install NVIDIA SDK Manager on Ubuntu host
+    - https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/setup_bsp.html#option-2-nvidia-sdk-manager
+- Create NVIDIA developer account
+- Login to the SDK Manager
+- Connect the Jetson to the machine with the USB C port on the Jetson and turn
+  it on in recovery mode by bridging pin 9 and pin 10
+- Select "Jetson Orin Nano \[8GB developer kit version\]"
+- Unselect "Host Machine" so only the Jetson is selected
+- Select SDK version JetPack 6.2.3 for ROS Humble Hawksbill
+- Make sure no additional SDKs are selected
+    - If you get an signature key error when selecting continue, see [this
+      page](https://discourse.openrobotics.org/t/ros-signing-key-migration-guide/43937)
+      for a possible solution.
+- On the next page, unselect "Jetson Runtime Components" and "Jetson SDK
+  Components"
+- Accept the terms and continue
+- When asked, set "OEM Configuration" to "Runtime" and "Storage Device" to
+  NVMe
+- Once the flashing is finished, plug the Jetson into a display and follow the
+  on-display instructions.
+
+> **Resources**:
+>
+> https://www.youtube.com/watch?v=q4fGac-nrTI and
+> https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/setup_bsp.html
+
+## Network
+
+In the GUI, select and enter the password for the network. To set the static
+IP, run (replacing `XX` with your robot number):
+
+```sh
+sudo nmcli c mod turtlebot_network ipv4.addresses 192.168.1.2XX/24
+sudo nmcli c mod turtlebot_network ipv4.gateway 192.168.1.1
+sudo nmcli c mod turtlebot_network ipv4.dns 192.168.1.1
+sudo nmcli c mod turtlebot_network ipv4.method manual
+```
+
+Then restart the network connection:
+
+```sh
+nmcli c down turtlebot_network && nmcli c up turtlebot_network
+```
+
+## Remote Desktop
+
+### NoMachine:
+
+NoMachine server 10 and later require a license. We can use an older version
+of NoMachine server to continue using a free version. Older versions are not
+hosted by NoMachine, but you can find an older, free version in this repo at
+`assets/nomachine.deb`. Install it with `sudo dpkg -i nomachine.deb`.

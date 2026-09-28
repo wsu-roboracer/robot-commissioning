@@ -42,10 +42,37 @@ be run from the shell. Wheel speed is measured in m/s:
 ros2 topic pub /drive ackermann_msgs/msg/AckermannDriveStamped "{
     drive: {
         speed: 0.2,
-        steering_offset: 0
+        steering_angle: 0
     }
 }" -r 10
 ```
+
+If the above does not work, `steering_angle` may need to be changed to `steering_offset`. The following command should show available params.
+
+```
+ros2 interface show ackermann_msgs/msg/AckermannDriveStamped
+```
+
+A sample output would be like so.
+
+```
+## Time stamped drive command for robots with Ackermann steering.
+#  $Id$
+
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+AckermannDrive  drive
+	float32 steering_angle          #
+	float32 steering_angle_velocity #
+	float32 speed                   #
+	float32 acceleration            #
+	float32 jerk                    #
+```
+
+In this case `steering_angle` is shown to be preferred.
 
 In order for the car to run, the user must be holding the deadman switch.
 

@@ -1,0 +1,25 @@
+# Robot Peripheral and Software Inventory
+
+| Peripheral                  | Software                 | Version                  | Package Name                                | Link                                                                              |
+| --------------------------- | ------------------------ | ------------------------ | ------------------------------------------- | --------------------------------------------------------------------------------- |
+| **Nvidia Jetson Orin Nano** |                          |                          |                                             |                                                                                   |
+|                             | Nvidia JetPack           | 6.2.3                    |                                             |                                                                                   |
+|                             | Ubuntu                   | 22.04                    |                                             | https://developer.nvidia.com/embedded/jetpack-sdk-623                             |
+|                             | Linux Kernel             | 5.15.199-tegra           |                                             |                                                                                   |
+|                             | ROS2                     | Humble Hawksbill         | `ros-humble-ros-base`                       | https://docs.ros.org/en/humble/index.html                                         |
+|                             | F1TENTH Driver Stack     | `humble-devel`           |                                             | https://github.com/Weber-AGV/f1tenth_system                                       |
+|                             | Rosdep                   | 0.27.0                   | `python3-rosdep`                            |                                                                                   |
+| **RealSense D435f**         |                          |                          |                                             |                                                                                   |
+|                             | librealsense             | 2.58.4                   | `librealsense2-utils` & `librealsense2-dev` | https://github.com/realsenseai/librealsense/blob/master/doc/distribution_linux.md |
+|                             | realsense-ros            | `ros2-master`            |                                             | https://github.com/realsenseai/realsense-ros                                      |
+|                             | OpenCV                   | 4.5.4                    | `libopencv-dev=4.5.4+dfsg-9ubuntu4`         |                                                                                   |
+|                             | uvcvideo.ko              | 5.15.199-tegra (patched) |                                             | https://github.com/jetsonhacks/jetson-orin-librealsense/tree/main/build           |
+|                             | hid-sensor-accel-3d.ko   | 5.15.199-tegra (patched) |                                             | https://github.com/jetsonhacks/jetson-orin-librealsense/tree/main/build           |
+|                             | hid-sensor-iio-common.ko | 5.15.199-tegra (patched) |                                             | https://github.com/jetsonhacks/jetson-orin-librealsense/tree/main/build           |
+|                             | hid-sensor-hub.ko        | 5.15.199-tegra (patched) |                                             | https://github.com/jetsonhacks/jetson-orin-librealsense/tree/main/build           |
+|                             | hid-sensor-trigger.ko    | 5.15.199-tegra (patched) |                                             | https://github.com/jetsonhacks/jetson-orin-librealsense/tree/main/build           |
+|                             | hid-sensor-gyro-3d.ko    | 5.15.199-tegra (patched) |                                             | https://github.com/jetsonhacks/jetson-orin-librealsense/tree/main/build           |
+| **Hokuyo 10LX**             |                          |                          |                                             |                                                                                   |
+|                             | urg_node                 | 1.1.2                    |                                             | https://index.ros.org/p/urg_node/#humble                                          |
+| **VESC 6 Mk VI**            |                          |                          |                                             |                                                                                   |
+|                             | ROS VESC                 | `humble`                 |                                             | https://github.com/Weber-AGV/vesc                                                 |

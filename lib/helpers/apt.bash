@@ -1,8 +1,7 @@
-#!/usr/bin/env bash
+##!/usr/bin/env bash
 # /lib/helpers/apt.bash — reusable apt/dpkg helpers
 
 apt_install() {
-    local pkgs="$*"
     if ! sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "@"; then
         echo "apt install -y $* failed" 
         echo "install process terminating" >&2

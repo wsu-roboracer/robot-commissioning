@@ -18,7 +18,7 @@ main() {
 
     ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F'"' '{print $4}')
 
-    if [[ -z "$ROS_APT_SOURCE_VERSION"]]; then
+    if [[ -z "$ROS_APT_SOURCE_VERSION" ]]; then
         echo "Failed to fetch ROS_APT_SOURCE_VERSION, intall process terminating" >&2
         exit 1
     fi 
@@ -35,7 +35,7 @@ main() {
         exit 1
     fi
 
-    if [[! dpkg-deb --info /tmp/ros2-apt-source.deb > /dev/null 2>&1 ]]; then 
+    if ! dpkg-deb --info /tmp/ros2-apt-source.deb > /dev/null 2>&1; then 
         echo "/tmp/ros2-apt-source.deb is an invalid Debian package, removing residual files"
         echo "install process terminating"
         rm -f /tmp/ros2-apt-source.deb
@@ -65,4 +65,6 @@ main() {
     # sudo apt install -y python3-rosdep
     apt_install python3-rosdep
 }
+
+main "@"
 

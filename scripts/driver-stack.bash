@@ -19,7 +19,7 @@ main() {
         exit 1
     fi
 
-    cd $HOME/f1tenth_ws
+    cd "$HOME/f1tenth_ws"
 
     sudo rosdep init
     rosdep update
@@ -32,9 +32,11 @@ main() {
     colcon build --symlink-install
     source ~/.bashrc
 
-    SOURCE_SETUP=source ~/f1tenth_ws/install/setup.bash
-    ALIAS_BRINGUP=alias bringup='ros2 launch f1tenth_stack bringup_launch.py'
+    SOURCE_SETUP="source ~/f1tenth_ws/install/setup.bash"
+    ALIAS_BRINGUP="alias bringup='ros2 launch f1tenth_stack bringup_launch.py'"
 
     grep -qxF "$SOURCE_SETUP" ~/.bashrc || echo "$SOURCE_SETUP" >> ~/.bashrc
-    grep -qxF "ALIAS_BRINGUP" ~/.bashrc || echo "ALIAS_BRINGUP" >> ~/.bashrc
+    grep -qxF "$ALIAS_BRINGUP" ~/.bashrc || echo "$ALIAS_BRINGUP" >> ~/.bashrc
 }
+
+main "@"

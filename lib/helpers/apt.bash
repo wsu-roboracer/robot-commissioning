@@ -2,7 +2,7 @@
 # /lib/helpers/apt.bash — reusable apt/dpkg helpers
 
 apt_install() {
-    if ! sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "@"; then
+    if ! sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"; then
         echo "apt install -y $* failed" 
         echo "install process terminating" >&2
         return 1

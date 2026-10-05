@@ -25,8 +25,8 @@ main() {
 
     # curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
 
-    if ! curl -L -o /tmp/ros2-apt-source.deb 
-        \ "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+    if ! curl -L -o /tmp/ros2-apt-source.deb \ 
+        "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
         then 
         echo "curl failed (possible network or HTTP error)" 
         echo "/tmp/ros2-apt-source.deb not downloaded properly, removing residual files"
@@ -57,7 +57,10 @@ main() {
     # sudo apt install ros-humble-ros-base ros-dev-tools
     apt_install ros-humble-ros-base ros-dev-tools
 
+    # Temporarily disables unbound variable check
+    set +u
     source /opt/ros/humble/setup.bash
+    set -u
 
     #sudo apt install -y python3-pip
     apt_install python3-pip

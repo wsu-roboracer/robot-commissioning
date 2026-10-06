@@ -24,10 +24,12 @@ main() {
 
         if grep -qF -e 'imported target "opencv_core" references the file' \
             -e '"/usr/lib/libopencv_core.so' \
-            -e '"CMake Error at /usr/lib/cmake/opencv4/OpenCVModules.cmake'; then
+            -e '"CMake Error at /usr/lib/cmake/opencv4/OpenCVModules.cmake' <<<"$output"; 
+            then
 
             apt_install libopencv-dev=4.5.4+dfsg-9ubuntu4
             colcon build --symlink-install
+
         fi
     fi
 

@@ -3,4 +3,5 @@
 
 bashrc_adder() {
         grep -qxF "$@" ~/.bashrc || echo "$@" >> ~/.bashrc
+        source ~/.bashrc
 }

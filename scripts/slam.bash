@@ -39,7 +39,6 @@ main() {
             TO_FILEPATH="$HOME/f1tenth_ws/src/range_libc/
             mkdir -p "$(dirname $TO_FILEPATH)"
 
-            touch "$TO_FILEPATH/fix_range_libc.sh"
             cp "$FROM_FILEPATH" "$TO_FILEPATH"
 
             chmod +x "$TO_FILEPATH"

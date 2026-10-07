@@ -39,4 +39,4 @@ main() {
     grep -qxF "$ALIAS_BRINGUP" ~/.bashrc || echo "$ALIAS_BRINGUP" >> ~/.bashrc
 }
 
-main "@"
+main

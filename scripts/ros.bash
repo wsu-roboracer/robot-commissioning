@@ -69,5 +69,5 @@ main() {
     apt_install python3-rosdep
 }
 
-main "@"
+main
 

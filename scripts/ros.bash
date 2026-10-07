@@ -58,11 +58,6 @@ main() {
     # sudo apt install ros-humble-ros-base ros-dev-tools
     apt_install ros-humble-ros-base ros-dev-tools
 
-    # Temporarily disables unbound variable check
-    # set +u
-    # source /opt/ros/humble/setup.bash
-    # set -u
-
     SOURCE_SETUP="source /opt/ros/humble/setup.bash"
     grep -qxF "$SOURCE_SETUP" ~/.bashrc || echo "$SOURCE_SETUP" >> ~/.bashrc
 

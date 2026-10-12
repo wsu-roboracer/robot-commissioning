@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &>/dev/null && pwd)
+ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
@@ -24,8 +24,7 @@ main() {
 
         if grep -qF -e 'imported target "opencv_core" references the file' \
             -e '"/usr/lib/libopencv_core.so' \
-            -e '"CMake Error at /usr/lib/cmake/opencv4/OpenCVModules.cmake' <<<"$output"; 
-            then
+            -e '"CMake Error at /usr/lib/cmake/opencv4/OpenCVModules.cmake' <<< "$output"; then
 
             apt_install libopencv-dev=4.5.4+dfsg-9ubuntu4
             colcon build --symlink-install
@@ -35,8 +34,10 @@ main() {
 
     source ~/f1tenth_ws/install/setup.bash
 
-    basrc_adder "alias cam='ros2 launch realsense2_camera rs_launch.py camera_name:=rs'" \
-        "alias point_cloud='ros2 launch realsense2_camera rs_pointcloud_launch.py'"
+    atf ~/.bashrc "alias cam='ros2 launch realsense2_camera rs_launch.py camera_name:=rs'"
+    atf ~/.bashrc "alias point_cloud='ros2 launch realsense2_camera rs_pointcloud_launch.py'"
+
+    source ~/.bashrc
 }
 
-main "@"
+main

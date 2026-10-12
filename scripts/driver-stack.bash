@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &>/dev/null && pwd)
+ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
+    echo "\nDriver Stack Install and Setup"
+    echo "------------------------------\n"
+
     cd ~
     mkdir -p f1tenth_ws/src
 
@@ -38,8 +41,8 @@ main() {
     SOURCE_SETUP="source ~/f1tenth_ws/install/setup.bash"
     ALIAS_BRINGUP="alias bringup='ros2 launch f1tenth_stack bringup_launch.py'"
 
-    grep -qxF "$SOURCE_SETUP" ~/.bashrc || echo "$SOURCE_SETUP" >>~/.bashrc
-    grep -qxF "$ALIAS_BRINGUP" ~/.bashrc || echo "$ALIAS_BRINGUP" >>~/.bashrc
+    grep -qxF "$SOURCE_SETUP" ~/.bashrc || echo "$SOURCE_SETUP" >> ~/.bashrc
+    grep -qxF "$ALIAS_BRINGUP" ~/.bashrc || echo "$ALIAS_BRINGUP" >> ~/.bashrc
 }
 
 main

@@ -5,6 +5,9 @@ ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
+    echo "\nSLAM Install and Setup"
+    echo "----------------------\n"
+
     apt_update
 
     if ! output=$(sudo apt install ros-humble-slam-toolbox 2>&1); then

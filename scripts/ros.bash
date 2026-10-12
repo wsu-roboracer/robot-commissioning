@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &>/dev/null && pwd)
+ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
+    echo "\nROS Install and Setup"
+    echo "---------------------\n"
+
     apt_install software-properties-common
 
     sudo add-apt-repository -y universe
@@ -31,7 +34,7 @@ main() {
         exit 1
     fi
 
-    if ! dpkg-deb --info /tmp/ros2-apt-source.deb >/dev/null 2>&1; then
+    if ! dpkg-deb --info /tmp/ros2-apt-source.deb > /dev/null 2>&1; then
         echo "/tmp/ros2-apt-source.deb is an invalid Debian package, removing residual files"
         echo "install process terminating"
         rm -f /tmp/ros2-apt-source.deb
@@ -51,7 +54,7 @@ main() {
     apt_install ros-humble-ros-base ros-dev-tools
 
     SOURCE_SETUP="source /opt/ros/humble/setup.bash"
-    grep -qxF "$SOURCE_SETUP" ~/.bashrc || echo "$SOURCE_SETUP" >>~/.bashrc
+    grep -qxF "$SOURCE_SETUP" ~/.bashrc || echo "$SOURCE_SETUP" >> ~/.bashrc
 
     apt_install python3-pip
 

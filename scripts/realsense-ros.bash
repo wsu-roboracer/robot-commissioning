@@ -5,6 +5,9 @@ ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
+    echo "\nRealsense ROS Install and Setup"
+    echo "-------------------------------\n"
+
     cd ~/f1tenth_ws/src
 
     if ! git clone https://github.com/realsenseai/realsense-ros.git -b ros2-master; then

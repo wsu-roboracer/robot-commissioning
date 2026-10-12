@@ -1,4 +1,4 @@
-_LIB_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+_LIB_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 
 source "$_LIB_DIR/helpers/apt.bash"
 source "$_LIB_DIR/helpers/bashrc.bash"

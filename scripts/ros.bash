@@ -9,11 +9,9 @@ main() {
     echo -e "---------------------\n"
 
     apt_install software-properties-common
-
     sudo add-apt-repository -y universe
 
     apt_update
-
     apt_install curl
 
     ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F'"' '{print $4}')

@@ -14,7 +14,7 @@ atf() {
     [[ -e "$target" ]] || touch "$target"
 
     local line
-    for line in "#@"; do
+    for line in "$@"; do
         grep -qxF -- "$line" "$target" || echo "$line" >> "$target"
     done
 }

@@ -9,18 +9,7 @@ main() {
     echo -e "----------------------\n"
 
     apt_update
-
-    if ! output=$(sudo apt install ros-humble-slam-toolbox 2>&1); then
-        echo "apt install ros-humble-slam-toolbox failed" >&2
-        echo "$output" >&2
-
-        if grep -qF -e 'apt lock' -e 'error' -e 'packagekitid' <<< "$output"; then
-            sudo systemctl stop packagekit
-            sudo systemctl disable packagekit
-            apt_update
-            apt_install ros-humble-slam-toolbox
-        fi
-    fi
+    apt_install ros-humble-slam-toolbox
 
     atf ~/.bashrc \
         "alias slam='ros2 launch slam_toolbox online_async_launch.py slam_params_file:=${HOME}/f1tenth_ws/src/f1tenth_system/f1tenth_stack/config/f1tenth_online_async.yaml'"

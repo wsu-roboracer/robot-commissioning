@@ -5,8 +5,8 @@ ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
-    echo "\nDriver Stack Install and Setup"
-    echo "------------------------------\n"
+    echo -e "\nDriver Stack Install and Setup"
+    echo -e "------------------------------\n"
 
     cd ~
     mkdir -p f1tenth_ws/src

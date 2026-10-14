@@ -16,7 +16,7 @@ main() {
 
     cd src
 
-    rm -rf ./f1tenth_system
+    sudo rm -rf ./f1tenth_system
 
     if ! git clone --branch humble-devel --recurse-submodules --remote-submodules https://github.com/Weber-AGV/f1tenth_system; then
         echo "git clone failed"

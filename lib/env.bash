@@ -1,7 +1,7 @@
-_LIB_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+_LIB_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 
 source "$_LIB_DIR/helpers/apt.bash"
-source "$_LIB_DIR/helpers/aft.bash"
+source "$_LIB_DIR/helpers/atf.bash"
 
 ROS_SETUP_FILE="/opt/ros/humble/setup.bash"
 COLCON_SETUP_FILE="~/f1tenth_ws/install/setup.bash"

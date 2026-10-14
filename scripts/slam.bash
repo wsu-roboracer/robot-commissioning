@@ -28,30 +28,20 @@ main() {
     source ~/.bashrc
 
     apt_update
-    # May depricate
-    apt_install python3-pip
-
-    if ! output=$(sudo python3 -m pip install Cython 2>&1); then
-        echo "python3 -m pip install Cython failed" >&2
-        echo "$output" >&2
-        exit 1
-    fi
+    apt_install cython3
 
     cd ~/f1tenth_ws/src/f1tenth_system/range_libc/pywrapper
 
-    if ! output=$(sudo WITH_CUDA=ON python3 setup.py install); then
-        if grep -qF -e 'range_libc' -e 'error' <<< "$output"; then
-            FROM_FILEPATH="$ROOT_DIR/lib/build/range_libc.bash"
-            TO_FILEPATH="$HOME/f1tenth_ws/src/range_libc/"
-            mkdir -p "$(dirname $TO_FILEPATH)"
+    if ! sudo WITH_CUDA=ON python3 setup.py install; then
+        FROM_FILEPATH="$ROOT_DIR/lib/build/range_libc.bash"
+        TO_FILEPATH="$HOME/f1tenth_ws/src/f1tenth_system/range_libc/range_libc.bash"
+        mkdir -p $(dirname "$TO_FILEPATH")
 
-            cp "$FROM_FILEPATH" "$TO_FILEPATH"
+        cp "$FROM_FILEPATH" "$TO_FILEPATH"
 
-            chmod +x "$TO_FILEPATH"
+        chmod +x "$TO_FILEPATH"
 
-            cd ~/f1tenth_ws/src/range_libc/pywrapper
-            ../fix_range_libc.sh
-        fi
+        ../fix_range_libc.sh
     fi
 }
 

@@ -5,8 +5,8 @@ ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
-    echo "\nOpenCV Install and Setup"
-    echo "------------------------\n"
+    echo -e "\nOpenCV Install and Setup"
+    echo -e "------------------------\n"
 
     apt_install python3-pip
 

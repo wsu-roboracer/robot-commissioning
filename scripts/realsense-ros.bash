@@ -5,8 +5,8 @@ ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
-    echo "\nRealsense ROS Install and Setup"
-    echo "-------------------------------\n"
+    echo -e "\nRealsense ROS Install and Setup"
+    echo -e "-------------------------------\n"
 
     cd ~/f1tenth_ws/src
     rm -rf ~/f1tenth_ws/src/realsense-ros
@@ -22,6 +22,8 @@ main() {
     rosdep update
     rosdep install -i --from-path src --rosdistro $ROS_DISTRO --skip-keys=librealsense2 -y
 
+    echo "Running colcon build"
+
     if ! output=$(colcon build --symlink-install 2>&1); then
         echo "colcon build failed" >&2
         echo "$output" >&2
@@ -35,10 +37,6 @@ main() {
 
         fi
     fi
-
-    set +u
-    source ~/f1tenth_ws/install/setup.bash
-    set -u
 
     atf ~/.bashrc "alias cam='ros2 launch realsense2_camera rs_launch.py camera_name:=rs'"
     atf ~/.bashrc "alias point_cloud='ros2 launch realsense2_camera rs_pointcloud_launch.py'"

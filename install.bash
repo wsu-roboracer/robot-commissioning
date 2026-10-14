@@ -4,6 +4,6 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/lib/env.bash"
 
 ./scripts/ros.bash
 ./scripts/driver-stack.bash
-./scritps/opencv.bash
+./scripts/opencv.bash
 ./scripts/realsense-ros.bash
 ./scripts/slam.bash

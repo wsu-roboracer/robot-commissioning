@@ -5,8 +5,8 @@ ROOT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." &> /dev/null && pwd)
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
-    echo "\nSLAM Install and Setup"
-    echo "----------------------\n"
+    echo -e "\nSLAM Install and Setup"
+    echo -e "----------------------\n"
 
     apt_update
 
@@ -25,7 +25,7 @@ main() {
     atf ~/.bashrc \
         "alias slam='ros2 launch slam_toolbox online_async_launch.py slam_params_file:=${HOME}/f1tenth_ws/src/f1tenth_system/f1tenth_stack/config/f1tenth_online_async.yaml'"
 
-    soruce ~/.bashrc
+    source ~/.bashrc
 
     apt_update
     # May depricate

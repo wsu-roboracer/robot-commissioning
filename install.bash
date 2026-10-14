@@ -2,6 +2,5 @@
 set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/lib/env.bash"
 
-./scripts/vesc.bash
 ./scripts/ros.bash
 ./scripts/driver-stack.bash

@@ -4,7 +4,7 @@ source "$_LIB_DIR/helpers/apt.bash"
 source "$_LIB_DIR/helpers/atf.bash"
 
 ROS_SETUP_FILE="/opt/ros/humble/setup.bash"
-COLCON_SETUP_FILE="~/f1tenth_ws/install/setup.bash"
+COLCON_SETUP_FILE="$HOME/f1tenth_ws/install/setup.bash"
 
 if [ -f "$ROS_SETUP_FILE" ]; then
     set +u

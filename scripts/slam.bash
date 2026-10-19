@@ -6,7 +6,7 @@ source "$ROOT_DIR/lib/env.bash"
 
 main() {
     echo -e "\nSLAM Install and Setup"
-    echo -e "----------------------\n"riate steps
+    echo -e "----------------------\n"
 
     apt_update
     apt_install ros-humble-slam-toolbox

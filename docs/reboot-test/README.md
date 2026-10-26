@@ -68,7 +68,13 @@ The [service file](./no-input/reboot-check.service) is to be placed in the direc
 
 along with a number of other _service files_.
 
-Once these two steps are complete, the test script can simply be run, and the machine will restart as needed.
+Once these two steps are complete, the test script can simply be run, like so,
+
+```
+/usr/local/bin/reboot-test
+```
+
+and the machine will restart as needed.
 
 _Now, the real fun starts..._
 
@@ -84,4 +90,10 @@ Which can then be displayed with
 cat output_file.log
 ```
 
-Unfortunately, this script will fail if any user input is expected, hence the name.
+Additionally, if the state file needs to be viewed at any point after the test script has been installed, the user can run
+
+```
+cat /var/lib/reboot-test/reboot-check.step
+```
+
+Unfortunately, _journalctl_ will show the test script as failing if any user input is expected, hence the name _No Input_.

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# ~/src/reboot-check.bash
+
 REBOOT_STATE_DIR="$HOME/src/manual/.reboot-state"
 REBOOT_STATE_FILE="$REBOOT_STATE_DIR/reboot-check.step"
 
@@ -34,7 +36,7 @@ main() {
             set_state POST_REBOOT
             echo -e "\"Rebooting in 10 seconds\""
             sleep 10
-            reboot
+            sudo reboot
             ;;
         POST_REBOOT)
             set_state AWAITING_INPUT

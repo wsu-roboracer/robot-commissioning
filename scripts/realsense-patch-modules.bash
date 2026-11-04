@@ -20,7 +20,7 @@ main() {
         echo "WARNING: This script can only patch kernel modules for version ${supported_kernel_ver}, found kernel version ${local_kernel_ver}!" >&2
         echo 'You may need to manually patch the kernel modules!' >&2
         echo 'See "https://github.com/realsenseai/librealsense/blob/master/doc/installation_jetson.md" for more information.' >&2
-        exit 0 # We don't exit with an error here, since the rest of the scripts can run fine.
+        exit 10 # This is an arbitrary exit code to indicate the modules can't be patched by this script
     fi
 
     rm -rf "$HOME/jetson-orin-librealsense"

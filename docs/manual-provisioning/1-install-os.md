@@ -8,7 +8,9 @@
   it on in recovery mode by bridging pin 9 and pin 10
 - Select "Jetson Orin Nano \[8GB developer kit version\]"
 - Unselect "Host Machine" so only the Jetson is selected
-- Select SDK version JetPack 6.2.3 for ROS Humble Hawksbill
+- Select SDK version JetPack 6.2 (rev. 2) for ROS Humble Hawksbill
+    - You may have to scroll to the bottom and select "show all versions" to
+      see JetPack 6.2 (rev. 2)
 - Make sure no additional SDKs are selected
     - If you get an signature key error when selecting continue, see [this
       page](https://discourse.openrobotics.org/t/ros-signing-key-migration-guide/43937)

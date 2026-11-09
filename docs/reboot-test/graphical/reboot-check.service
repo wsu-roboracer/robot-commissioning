@@ -1,0 +1,14 @@
+# ~/.config/systemd/user/reboot-check.service
+
+[Unit]
+Description=Reboot test service after login with graphical terminal
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/gnome-terminal -- bash -c '"$HOME"/src/graphical/reboot-test.bash; exec bash'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical-session.target

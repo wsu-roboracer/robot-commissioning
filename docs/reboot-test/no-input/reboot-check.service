@@ -1,0 +1,14 @@
+# /etc/systemd/system/reboot-check.service
+
+[Unit]
+Description=Reboot and rerun test service without a graphical terminal
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/reboot-test
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

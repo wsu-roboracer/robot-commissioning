@@ -6,6 +6,9 @@ ROOT_DIR=$(realpath "$(dirname -- "${BASH_SOURCE[0]}")/..")
 source "$ROOT_DIR/lib/env.bash"
 
 main() {
+    echo -e '\nCreate Hokuyo LIDAR connection'
+    echo -e '------------------------------\n'
+
     echo 'Checking if Hokuyo connection exists...' >&2
     if nmcli connection show Hokuyo > /dev/null 2>&1; then
         echo 'Hokuyo connection already exists.' >&2

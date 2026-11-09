@@ -17,6 +17,7 @@ options:
         -h, --help                      show this help message and exit, supercedes all other options
 
     step flags:
+        --xrdp                      installs and configures xrdp for remote desktop
         --vesc                      creates and activates udev rules for the VESC
         --lidar                     establishes a network connection with the Hokuyo LiDAR
         --ros                       downloads the ROS2 repository and installs ROS2 on the robot
@@ -31,15 +32,16 @@ options:
 
 steps:
     F1Tenth / RoboRacer:
-        1) vesc
-        2) lidar
-        3) ros
-        4) driver-stack
-        5) realsense-patch-modules
-        6) realsense
-        7) opencv
-        8) realsense-ros
-        9) slam
+        1) xrdp
+        2) vesc
+        3) lidar
+        4) ros
+        5) driver-stack
+        6) realsense-patch-modules
+        7) realsense
+        8) opencv
+        9) realsense-ros
+        10) slam
 
 EOF
 }
@@ -63,6 +65,7 @@ for arg in "$@"; do
     fi
 done
 
+xrdp=false
 vesc=false
 lidar=false
 ros=false
@@ -98,6 +101,7 @@ pais() {
     echo "Please select which steps you wish to run"
     printf "%s\n" "-----------------------------------------"
 
+    risp "xrdp" xrdp
     risp "VESC" vesc
     risp "LiDAR" lidar
     risp "ROS2" ros
@@ -119,6 +123,7 @@ set_build() {
     local s=$1
     build="$s"
     if [[ $build == "f1tenth" ]]; then
+        xrdp=true
         vesc=true
         lidar=true
         ros=true
@@ -170,6 +175,7 @@ exit_script() {
 }
 trap exit_script EXIT
 
+<<<<<<< HEAD
 run_step() {
     local s=$1
     if [[ $s == realsense-patch-modules ]]; then
@@ -180,6 +186,7 @@ run_step() {
 }
 
 run_scripts() {
+    $xrdp && run_step xrdp
     $vesc && run_step vesc
     $lidar && run_step lidar
     $ros && run_step ros
@@ -208,6 +215,10 @@ while [[ $# -gt 0 ]]; do
             set_build "turtlebot"
             ;;
         # step flags
+        --xrdp)
+            cpf
+            xrdp=true
+            ;;
         --vesc)
             cpf
             vesc=true

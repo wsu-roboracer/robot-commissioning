@@ -2,7 +2,7 @@
 
 Some provisioning steps outlined in the [manual-provisioning](../manual-provisioning/) directory involve rebooting. As a general policy, wherever rebooting is believed to be necessary, it has been left as a final step to be performed after _all_ of the install scripts have been run.
 
-In the event, however, that rebooting at some earlier point in the install process becomes, necessary, a number of solutions have been summarized below along with sample scripts which can be adapted to the appropriate install script.
+In the event, however, that rebooting at some earlier point in the install process becomes necessary, a number of solutions have been summarized below along with sample scripts which can be adapted to the appropriate install script.
 
 ## Solutions
 
@@ -15,10 +15,16 @@ In the event, however, that rebooting at some earlier point in the install proce
 This along with the next solution involve the creation and maintence of a state file stored at
 
 ```
-./.reboot-state/reboot-check.step
+$HOME/src/$PROC_METHOD/.reboot-state/reboot-check.step
 ```
 
-in relation to the `reboot-test.bash` script.
+with `PROC_METHOD` being equal to `manual` in this case or `graphical` in the case of the graphical solution.
+
+**NOTE:** That `PROC_METHOD` in this documentation is used to communicate generalizablily. The actual script for this solution involves is hard coded and reads like reads like:
+
+```
+$HOME/src/manual/.reboot-state/reboot-check.step
+```
 
 A manual solution simply involves adding arguments to the end of the install script. The [manual reboot-test script](./manual/reboot-test.bash) shows an example of this following the pattern of:
 
@@ -81,14 +87,10 @@ _Now, the real fun starts..._
 Once the machine has been restarted, the process will resume, _but_... in order for the user to see what happened, a log needs to be retreived like so
 
 ```
-sudo journalctl -u reboot-check.service -b > output_file.log
+sudo journalctl -u reboot-check.service -b
 ```
 
-Which can then be displayed with
-
-```
-cat output_file.log
-```
+which will display the process output to the console.
 
 Additionally, if the state file needs to be viewed at any point after the test script has been installed, the user can run
 

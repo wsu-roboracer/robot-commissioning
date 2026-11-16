@@ -8,8 +8,7 @@ usage: $(basename "$0") [options]
        $(basename "$0") --f1tenth|--roboracer --from=<step>
 
 options:
-    --f1tenth, --roboracer          Runs through the entire F1Tenth / RoboRacer install and setup process starting with
-                                    VESC and ending with SLAM
+    --f1tenth, --roboracer          Runs through the entire F1Tenth / RoboRacer install and setup process starting with VESC and ending with SLAM
 
     -h, --help                      show this help message and exit
         --vesc                      creates and activates udev rules for the VESC
@@ -80,7 +79,7 @@ mark_step() {
     selected_steps+=("$s")
 }
 
-all=false
+build_=false
 help=false
 from_ref=""
 from_set=false
@@ -132,7 +131,7 @@ while [[ $# -gt 0 ]]; do
     shift
     case "$arg" in
         -h | --help) help=true ;;
-        --f1tenth | --roboracer) all=true ;;
+        --f1tenth | --roboracer) build_=true ;;
         --from=*)
             from_ref=${arg#--from=}
             if [[ -z $from_ref ]]; then
@@ -172,7 +171,7 @@ done
 
 selectors=0
 $help && selectors=$((selectors + 1))
-$all && selectors=$((selectors + 1))
+$build_ && selectors=$((selectors + 1))
 
 if $help; then
     usage
@@ -180,7 +179,7 @@ if $help; then
 fi
 
 if [[ -n $from_ref ]]; then
-    if ! $all; then
+    if ! $build_; then
         echo "Error: --from=<step> needs to be proceeded by --f1tenth or --roboracer" >&2
         usage >&2
         exit 2
@@ -205,12 +204,14 @@ if [[ -n $from_ref ]]; then
         echo "Or use a number 1-${#F1RR_STEPS[@]}" >&2
         exit 2
     fi
+
     for ((i = start_idx; i < ${#F1RR_STEPS[@]}; i++)); do
         run_step "${F1RR_STEPS[$i]}"
     done
+    exit 0
 fi
 
-if $all; then
+if $build_; then
     echo "Running full F1Tenth / RoboRacer install and setup..."
     echo -e "-----------------------------------------------------\n"
     for s in "${F1RR_STEPS[@]}"; do

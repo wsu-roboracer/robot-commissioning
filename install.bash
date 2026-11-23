@@ -6,17 +6,19 @@ usage() {
     cat << EOF
 
 usage: $(basename "$0") [options]
-       $(basename "$0") [builds] --from=<step>
 
-builds:
-    --f1tenth, --roboracer          Runs through the entire F1Tenth / RoboRacer install and setup process starting with VESC and ending with SLAM
-    --turtlebot                     EXPERIMENTAL: Will run through the entire TurtleBot install and setup process
-                                    NOTE:         The steps given are currently just an example, the precise steps will almost certainly vary somewhat in the final implementation
+options:
+    builds:
+        -i, --interactive               Prompts the user with each step to determine which steps to run prior to running any of the install steps
+        --f1tenth, --roboracer          Runs through the entire F1Tenth / RoboRacer install and setup process starting with VESC and ending with SLAM
+        --turtlebot                     EXPERIMENTAL: Will run through the entire TurtleBot install and setup process
+                                            NOTE:       The steps given are currently just an example, the precise steps will almost certainly vary somewhat in the final implementation
+
+                                        NOTE: interactive mode and a specific build cannot be run together
 
 options:
     utilities:
         -h, --help                  show this help message and exit, supercedes all other options
-        -y, --yes                   silences the prompt to the user to run subsequent steps, set automatically with multiple step flags
 
     step flags:
         --vesc                      creates and activates udev rules for the VESC
@@ -29,19 +31,9 @@ options:
         --realsense-ros             installs the ROS2 interface for the RealSense camera
         --slam                      installs and sets up the ROS2 SLAM toolbox
 
-                                        NOTE: These flags run in the sequence in which the user enters them,
-                                              so './install.bash --slam --opencv --ros' will run the slam script,
-                                              then the opencv script, then the ros script
+                                    NOTE: step flags cannot be used with a build or interactive mode, and only one step flag can be used at a time
 
-        --from=<step>               run <step> and every step after it;
-                                    <step> is a name or a number starting with 1;
-                                    thus,
-                                        './install.bash --f1tenth --from=vesc' and
-                                        './install.bash --roboracer --from=1'
-                                    are equivalent to both each other and to
-                                        './install.bash --f1tenth'
-
-steps (execution order):
+steps:
     F1Tenth / RoboRacer:
         1) vesc
         2) lidar
@@ -53,7 +45,7 @@ steps (execution order):
         8) realsense-ros
         9) slam
 
-    Turtlebot (EXPERIMENTAL):
+    Turtlebot (Experimental):
         1) ros
         2) driver-stack
         3) slam
@@ -61,81 +53,106 @@ steps (execution order):
 EOF
 }
 
+help_message() {
+    echo "run './install.bash -h' or './install.bash' --help to see full usage"
+}
+
 if [[ $# -eq 0 ]]; then
     echo "install.bash - robot-commissioning utility"
-    echo "run './install.bash --f1tenth -y' or './install.bash --roboracer -y' to run the full install and setup for the F1Tenth / RoboRacer cars"
-    echo "run './install.bash -h' or './install.bash' --help to see full usage"
+    echo "run './install.bash --f1tenth' or './install.bash --roboracer' to run the full install and setup for the F1Tenth / RoboRacer cars"
+    echo "or run './install.bash -i' or './install.bash --interactive' to select install steps manually"
+    help_message
     exit 0
 fi
 
-F1RR_STEPS=(
-    vesc
-    lidar
-    ros
-    driver-stack
-    realsense-patch-modules
-    realsense
-    opencv
-    realsense-ros
-    slam
-)
+vesc=false
+lidar=false
+ros=false
+driver_stack=false
+realsense_patch_modules=false
+realsense=false
+opencv=false
+slam=false
 
-# The final TurtleBot Steps will mostl likely differ from this
-TB_STEPS=(
-    ros
-    driver-stack
-    slam
-)
+interactive=false
+build=""
+step_flag=false
 
-declare -A BUILD_STEPS=(
-    [f1tenth]=F1RR_STEPS
-    [turtlebot]=TB_STEPS
-)
-
-# Stores sequence of step flags
-declare -a selected_steps=()
-
-mark_step() {
-    assume_yes=true
-    local s=$1 existing
-    for existing in "${selected_steps[@]}"; do
-        [[ $existing == "$s" ]] && return 0
-    done
-    selected_steps+=("$s")
+# Read Install Step Prompt
+risp() {
+    local step_name=$1 step=$2 reply
+    local -n flag=$step
+    read -r -p "Would you like to run the $step_name install step? [y/N] " reply || return 1 # EOF / Ctrl-D -> decline
+    case ${reply,,} in
+        y | yes)
+            step=true
+            return 0
+            ;;
+        '' | n | no) return 1 ;;
+        *) printf 'Please confirm y or N:\n' >&2 ;;
+    esac
 }
 
-build=""
-from_ref=""
+# Prompt for All Install Steps
+pais() {
+    echo "Please select which steps you wish to run"
+    printf "-----------------------------------------\n"
 
-assume_yes=false
+    risp "VESC" vesc
+    risp "LiDAR" lidar
+    risp "ROS2" ros
+    risp "Driver Stack" driver_stack
+    risp "RealSense Patch Modules" realsense_patch_modules
+    risp "librealsense" realsense
+    risp "OpenCV" opencv
+    risp "RealSense ROS" realsense_ros
+    risp "SLAM" slam
+}
 
-confirm() {
-    local prompt=$1 reply
-    if $assume_yes || [[ ! -t 0 ]]; then
-        return 0
+set_build() {
+    if [[ $interactive ]]; then
+        echo "A full build (--f1tenth | --roboracer | --turtlebot) cannot be selected with interactive mode" >&2
+        help_message
+        exit 2
     fi
 
-    while :; do
-        read -r -p "$prompt [y/N] " reply || return 1 # EOF / Ctrl-D -> decline
-        case ${reply,,} in
-            y | yes) return 0 ;;
-            '' | n | no) return 1 ;;
-            *) printf 'Please confirm y or N:\n' >&2 ;;
-        esac
-    done
+    local s=$1
+    build="$s"
+    if [[ $build == "f1tenth" ]]; then
+        vesc=true
+        lidar=true
+        ros=true
+        driver_stack=true
+        realsense_patch_modules=true
+        realsense=true
+        opencv=true
+        slam=true
+    elif [[ $build == "turtlebot" ]]; then
+        ros=true
+        driver_stack=true
+        slam=true
+    else
+        printf "Unrecognized build '%s'\n" "$build"
+        help_message >&2
+        exit 2
+    fi
 }
 
-run_sequence() {
-    local s first=true
-    for s in "$@"; do
-        if $first; then
-            first=false
-        elif ! confirm "Run '$s'?"; then
-            printf 'Stopped before step: %s\n' "$s"
-            exit 0
-        fi
-        run_step "$s"
-    done
+# Check for Previous Flags
+cpf() {
+    if [[ $interactive ]]; then
+        echo "Step flags cannot be used with interactive mode set" >&2
+        help_message >&2
+        exit 2
+    elif [[ -n "$build" ]]; then
+        echo "Step flags cannot be used with a build set" >&2
+        help_message >&2
+        exit 2
+    elif [[ $step_flag ]]; then
+        echo "Only a single step flag can be set each time the program is run" >&2
+        help_message >&2
+        exit 2
+    fi
 }
 
 warn_not_patch=0 # 0 = false, 1 = true
@@ -159,24 +176,17 @@ run_step() {
     fi
 }
 
-resolve_step_index() {
-    local ref=$1 n i
-    if [[ $ref =~ ^[0-9]+$ ]]; then
-        n=$((10#$ref))
-        ((n >= 1 && n <= ${#STEPS[@]})) && {
-            echo $((n - 1))
-            return 0
-        }
-        return 1
-    fi
-
-    for i in "${!STEPS[@]}"; do
-        [[ ${STEPS[$i]} == "$ref" ]] && {
-            echo "$i"
-            return 0
-        }
-    done
-    return 1
+run_scripts() {
+    $vesc && run_step vesc
+    $lidar && run_step lidar
+    $ros && run_step ros
+    $driver_stack && run_step driver-stack
+    $realsense_patch_modules && run_step realsense-patch-modules
+    $realsense && run_step realsense
+    $opencv && run_step opencv
+    $realsense_ros && run_step realsense_ros
+    $slam && run_step slam
+    return 0
 }
 
 while [[ $# -gt 0 ]]; do
@@ -187,79 +197,60 @@ while [[ $# -gt 0 ]]; do
             usage
             exit 0
             ;;
-        -y | --yes) assume_yes=true ;;
         # builds
-        --f1tenth | --roboracer) build="f1tenth" ;;
-        --turtlebot) build="turtlebot" ;;
-        # --from flag
-        --from=*)
-            from_ref=${arg#--from=}
-            if [[ -z $from_ref ]]; then
-                echo "Error: '--from=' requires a step name or number" >&2
-                usage >&2
-                exit 2
-            fi
+        -i | --interactive)
+            interactive=true
+            pais
             ;;
-        --from)
-            echo "Error --from requries =<step> form e.g. ('--from=ros' or '--from=3')" >&2
-            usage >&2
-            exit 2
+        --f1tenth | --roboracer)
+            set_build "f1tenth"
+            ;;
+        --turtlebot)
+            set_build "turtlebot"
             ;;
         # step flags
-        --vesc) mark_step vesc ;;
-        --lidar) mark_step lidar ;;
-        --ros) mark_step ros ;;
-        --driver-stack) mark_step driver-stack ;;
-        --realsense-patch-modules) mark_step realsense-patch-modules ;;
-        --realsense) mark_step realsense ;;
-        --opencv) mark_step opencv ;;
-        --realsense-ros) mark_step realsense-ros ;;
-        --slam) mark_step slam ;;
+        --vesc)
+            cpf
+            vesc=true
+            ;;
+        --lidar)
+            cpf
+            lidar=true
+            ;;
+        --ros)
+            cpf
+            ros=true
+            ;;
+        --driver-stack)
+            cpf
+            driver_stack=true
+            ;;
+        --realsense-patch-modules)
+            cpf
+            realsense_patch_modules=true
+            ;;
+        --realsense)
+            cpf
+            realsense=true
+            ;;
+        --opencv)
+            cpf
+            opencv=true
+            ;;
+        --realsense-ros)
+            cpf
+            realsense_ros=true
+            ;;
+        --slam)
+            cpf
+            slam=true
+            ;;
         *)
-            echo "Unexpected argument or flag: $arg" >&2
-            usage >&2
+            echo "Unexpected argument, mode, or flag: $arg" >&2
+            help_message >&2
             exit 2
             ;;
     esac
 done
 
-if [[ -n $build ]]; then
-    if [[ -z ${BUILD_STEPS[$build]:-} ]]; then
-        echo "Error: internal — no step list registered for build '$build'" >&2
-        exit 2
-    fi
-    declare -n STEPS="${BUILD_STEPS[$build]}"
-fi
-
-if [[ -n $build && ${#selected_steps[@]} -gt 0 ]]; then
-    echo "Error: build flags (--f1tenth | --roboracer | --turtlebot) cannot be paired with step flags" >&2
-    usage >&2
-    exit 2
-fi
-
-if [[ -n $from_ref ]]; then
-    if [[ -z $build ]]; then
-        echo "Error: --from=<step> needs to be preceeded by --f1tenth or --roboracer" >&2
-        usage >&2
-        exit 2
-    fi
-
-    if ! start_idx=$(resolve_step_index "$from_ref"); then
-        echo "Error: unknown step '$from_ref'" >&2
-        echo "Valid steps (in standard execution order): ${STEPS[*]}" >&2
-        echo "Or use a number 1-${#STEPS[@]}" >&2
-        exit 2
-    fi
-
-    run_sequence "${STEPS[@]:start_idx}"
-    exit 0
-fi
-
-if [[ -n $build ]]; then
-    echo "Running full $build install and setup..."
-    echo -e "-----------------------------------------------------\n"
-    run_sequence "${STEPS[@]}"
-    exit 0
-fi
-
-run_sequence "${selected_steps[@]}"
+run_scripts

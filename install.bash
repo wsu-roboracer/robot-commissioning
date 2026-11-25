@@ -11,12 +11,8 @@ options:
     builds:
         -i, --interactive               Prompts the user with each step to determine which steps to run prior to running any of the install steps
         --f1tenth, --roboracer          Runs through the entire F1Tenth / RoboRacer install and setup process starting with VESC and ending with SLAM
-        --turtlebot                     EXPERIMENTAL: Will run through the entire TurtleBot install and setup process
-                                            NOTE:       The steps given are currently just an example, the precise steps will almost certainly vary somewhat in the final implementation
+        --turtlebot                     Yet to be implemented. Run the script in interactive and select the appropriate steps
 
-                                        NOTE: interactive mode and a specific build cannot be run together
-
-options:
     utilities:
         -h, --help                  show this help message and exit, supercedes all other options
 
@@ -44,11 +40,6 @@ steps:
         7) opencv
         8) realsense-ros
         9) slam
-
-    Turtlebot (Experimental):
-        1) ros
-        2) driver-stack
-        3) slam
 
 EOF
 }
@@ -119,7 +110,7 @@ pais() {
 }
 
 set_build() {
-    if [[ $interactive ]]; then
+    if [[ $interactive == true ]]; then
         echo "A full build (--f1tenth | --roboracer | --turtlebot) cannot be selected with interactive mode" >&2
         help_message
         exit 2
@@ -138,9 +129,9 @@ set_build() {
         realsense_ros=true
         slam=true
     elif [[ $build == "turtlebot" ]]; then
-        ros=true
-        driver_stack=true
-        slam=true
+        echo "An automated Turtlebot setup has yet to be implemented" >&2
+        echo "Please run './install.bash -i' or './install.bash --interactive' to enter interactive mode to select and run those installation processes needed for Turtlebot."
+        exit 0
     else
         printf "Unrecognized build '%s'\n" "$build"
         help_message >&2
@@ -163,6 +154,8 @@ cpf() {
         help_message >&2
         exit 2
     fi
+
+    step_flag=true
 }
 
 warn_not_patch=0 # 0 = false, 1 = true

@@ -65,6 +65,13 @@ if [[ $# -eq 0 ]]; then
     exit 0
 fi
 
+for arg in "$@"; do
+    if [[ $arg == "-h" || $arg == "--help" ]]; then
+        usage
+        exit 0
+    fi
+done
+
 vesc=false
 lidar=false
 ros=false
@@ -72,6 +79,7 @@ driver_stack=false
 realsense_patch_modules=false
 realsense=false
 opencv=false
+realsense_ros=false
 slam=false
 
 interactive=false
@@ -80,15 +88,16 @@ step_flag=false
 
 # Read Install Step Prompt
 risp() {
-    local step_name=$1 step=$2 reply
-    local -n flag=$step
+    local step_name=$1
+    local -n step=$2
+    local reply
     read -r -p "Would you like to run the $step_name install step? [y/N] " reply || return 1 # EOF / Ctrl-D -> decline
     case ${reply,,} in
         y | yes)
             step=true
             return 0
             ;;
-        '' | n | no) return 1 ;;
+        '' | n | no) return 0 ;;
         *) printf 'Please confirm y or N:\n' >&2 ;;
     esac
 }
@@ -96,7 +105,7 @@ risp() {
 # Prompt for All Install Steps
 pais() {
     echo "Please select which steps you wish to run"
-    printf "-----------------------------------------\n"
+    printf "%s\n" "-----------------------------------------"
 
     risp "VESC" vesc
     risp "LiDAR" lidar
@@ -126,6 +135,7 @@ set_build() {
         realsense_patch_modules=true
         realsense=true
         opencv=true
+        realsense_ros=true
         slam=true
     elif [[ $build == "turtlebot" ]]; then
         ros=true
@@ -140,7 +150,7 @@ set_build() {
 
 # Check for Previous Flags
 cpf() {
-    if [[ $interactive ]]; then
+    if [[ $interactive == true ]]; then
         echo "Step flags cannot be used with interactive mode set" >&2
         help_message >&2
         exit 2
@@ -148,7 +158,7 @@ cpf() {
         echo "Step flags cannot be used with a build set" >&2
         help_message >&2
         exit 2
-    elif [[ $step_flag ]]; then
+    elif [[ $step_flag == true ]]; then
         echo "Only a single step flag can be set each time the program is run" >&2
         help_message >&2
         exit 2
@@ -193,10 +203,6 @@ while [[ $# -gt 0 ]]; do
     arg=$1
     shift
     case "$arg" in
-        -h | --help)
-            usage
-            exit 0
-            ;;
         # builds
         -i | --interactive)
             interactive=true

@@ -14,7 +14,7 @@ options:
         --turtlebot                     Yet to be implemented. Run the script in interactive and select the appropriate steps
 
     utilities:
-        -h, --help                  show this help message and exit, supercedes all other options
+        -h, --help                      show this help message and exit, supercedes all other options
 
     step flags:
         --vesc                      creates and activates udev rules for the VESC

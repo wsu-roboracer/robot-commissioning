@@ -32,6 +32,9 @@ For usage [click here](./docs/web/usage.md)
             most-annoying-step.md <---------------- Contains a table outlining which step contained the most steps and complexity
             README.md <---------------------------- Contains links to all of the above numbered steps
         /reboot-test <----------------------------- Compares methods for handling a mid-install reboot if necessary
+        /web <------------------------------------- Markdown files for use on the course website
+            instructions.md <---------------------- Basic instrutions for using the installation utility in the context of the entire commissioning process
+            usage.md <----------------------------- Full usage of the application in Markdown format
     /lib <----------------------------------------- Contains library and environment files used in other scripts
         /build <----------------------------------- Contains build scripts
             range_libc.bash <---------------------- Addresses an error others have found during SLAM installation
@@ -54,5 +57,3 @@ For usage [click here](./docs/web/usage.md)
     install.bash <--------------------------------- The script you run, usage is explained above
     README.md <------------------------------------ You are here
 ```
-
-## Open Source

@@ -28,8 +28,8 @@ This will perform the full RoboRacer software installation including the followi
 2. Ensuring that the Hokuyo LiDAR is connected
 3. Installing ROS2
 4. Installing the ROS2 and RoboRacer Driver Stack
-5. Patching the RealSense Modules
-6. Install librealsense dependencies
+5. Patching Linux kernel modules for librealsense
+6. Installing librealsense
 7. Installing OpenCV and related dependencies
 8. Installing ROS2 dependencies for the RealSense camera
-9. Setting up Simeltaneous Localisation and Mapping
+9. Setting up SLAM (Simultaneous Localisation and Mapping)

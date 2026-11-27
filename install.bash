@@ -52,7 +52,7 @@ if [[ $# -eq 0 ]]; then
     echo "install.bash - robot-commissioning utility"
     echo "run './install.bash --f1tenth' or './install.bash --roboracer' to run the full install and setup for the F1Tenth / RoboRacer cars"
     echo "or run './install.bash -i' or './install.bash --interactive' to select install steps manually"
-    help_message
+    help_message >&2
     exit 0
 fi
 
@@ -133,7 +133,7 @@ set_build() {
         echo "Please run './install.bash -i' or './install.bash --interactive' to enter interactive mode to select and run those installation processes needed for Turtlebot."
         exit 0
     else
-        printf "Unrecognized build '%s'\n" "$build"
+        printf "Unrecognized build '%s'\n" "$build" >&2
         help_message >&2
         exit 2
     fi

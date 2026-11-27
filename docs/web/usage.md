@@ -79,4 +79,4 @@ Using `-h` or `--help` with also supercede all other arguments, so if you were t
 ./install.bash -i --turtlebot --realsense -h
 ```
 
-it would output the same help message.
+it would output the same help message without performing any other operations.

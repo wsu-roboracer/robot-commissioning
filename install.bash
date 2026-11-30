@@ -112,7 +112,7 @@ pais() {
 set_build() {
     if [[ $interactive == true ]]; then
         echo "A full build (--f1tenth | --roboracer | --turtlebot) cannot be selected with interactive mode" >&2
-        help_message
+        help_message >&2
         exit 2
     fi
 

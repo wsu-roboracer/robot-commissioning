@@ -39,11 +39,15 @@ shift
 
 printf 'This script will copy this repository to "%s" and then execute "./install.bash %s" on "%s". Press enter to continue.\n' "$destination" "$*" "$destination"
 read -r _null
+printf "This script may ask for %s's password several times.\n" "$destination"
+
+# Create a temporary working directory
+working_dir=$(ssh "$destination" -- 'mktemp -d')
 
 if [ "$use_rsync" = 'true' ]; then
-    rsync --links --recursive --verbose --rsh=ssh ./* "$destination":robot-commissioning/
+    rsync --links --recursive --verbose --rsh=ssh ./* "${destination}:${working_dir}/"
 else
-    scp -r ./* "$destination":robot-commissioning/
+    scp -r ./* "${destination}:${working_dir}/"
 fi
 
-ssh -t "$destination" -- 'cd robot-commissioning && ./install.bash ' "$@"
+ssh -t "$destination" -- "cd ${working_dir} && ./install.bash $* ; cd && rm -rf $working_dir"

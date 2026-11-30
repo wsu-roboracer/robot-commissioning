@@ -80,3 +80,25 @@ Using `-h` or `--help` with also supercede all other arguments, so if you were t
 ```
 
 it would output the same help message without performing any other operations.
+
+## `bootstrap.sh`
+
+This script copies the relevant files to the remote machine and then runs
+`install.sh` on the remote machine. Usage looks like:
+
+```sh
+./bootstrap.sh [user@]hostname [./install.bash args ...]
+```
+
+For example, to run the RoboRacer sequence on the remote machine
+"192.168.1.212" as user "f1-wsu-12", run:
+
+```sh
+./bootstrap.sh f1-wsu-12@192.168.1.212 --roboracer
+```
+
+For an interactive mode, run
+
+```sh
+./bootstrap.sh f1-wsu-12@192.168.1.212 --interactive
+```

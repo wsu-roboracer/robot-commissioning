@@ -31,5 +31,6 @@ For usage [click here](./docs/web/usage.md) or run `./install.bash --help`.
     .editorconfig <-------------------------------- Ensures consistent style formatting between editors for shell scripts
     .gitignore <----------------------------------- You know what this is
     install.bash <--------------------------------- The script you run, usage is explained above
+    bootstrap.sh <--------------------------------- Script that copies this repository to a remote machine and runs install.bash
     README.md <------------------------------------ You are here
 ```

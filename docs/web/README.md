@@ -2,7 +2,7 @@
 
 Documentation Order for Website
 
-1. [Operating System Installation](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/setup_bsp.html#bsp-installation)
+1. [Operating System Installation](./install-os.md)
 2. [Network Setup](./network-setup.md)
 3. [Installation](./installation.md)
 4. [Default VESC Configuration](./vesc-config-default.md)

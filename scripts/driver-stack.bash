@@ -43,6 +43,8 @@ main() {
 
     grep -qxF "$SOURCE_SETUP" ~/.bashrc || echo "$SOURCE_SETUP" >> ~/.bashrc
     grep -qxF "$ALIAS_BRINGUP" ~/.bashrc || echo "$ALIAS_BRINGUP" >> ~/.bashrc
+
+    sudo usermod -aG input "$USER"
 }
 
 main

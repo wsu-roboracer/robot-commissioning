@@ -49,6 +49,40 @@ nmcli c down turtlebot_network && nmcli c up turtlebot_network
 
 ## Remote Desktop
 
+### xrdp:
+
+xrdp provides a headless remote desktop over
+[RDP](https://en.wikipedia.org/wiki/Remote_Desktop_Protocol), which can be
+accessed using a client such as *Remote Desktop Connection* (included with
+Windows), *Windows App* (available for Windows, macOS, iOS, and Android), or
+*Remmina* (available for Linux). A major limitation with xrdp is that only one
+graphical session can exist per user, so multiple people can't remote into the
+same machine unless they log on as different users.
+
+Run `sudo apt install xrdp` to install it on Ubuntu. You may need to edit the
+file `/etc/xrdp/startwm.sh`, replacing the lines
+
+```sh
+test -x /etc/X11/Xsession && exec /etc/X11/Xsession
+exec /bin/sh /etc/X11/Xsession
+```
+
+with
+
+```sh
+export GNOME_SHELL_SESSION_MODE=ubuntu
+export XDG_CURRENT_DESKTOP=ubuntu:GNOME
+export XDG_SESSION_DESKTOP=ubuntu
+export XDG_SESSION_TYPE=x11
+exec gnome-session
+```
+
+Start and enable the service with the command
+
+```sh
+systemctl enable --now xrdp
+```
+
 ### NoMachine:
 
 NoMachine server 10 and later require a license. We can use an older version

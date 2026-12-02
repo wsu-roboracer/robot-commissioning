@@ -43,7 +43,7 @@ where _speed_ is measured in _m/s_.
 
 ## RealSense D435i
 
-Run
+Run the following from a graphical session
 
 ```sh
 realsense-viewer

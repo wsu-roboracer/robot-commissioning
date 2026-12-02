@@ -175,7 +175,6 @@ exit_script() {
 }
 trap exit_script EXIT
 
-<<<<<<< HEAD
 run_step() {
     local s=$1
     if [[ $s == realsense-patch-modules ]]; then

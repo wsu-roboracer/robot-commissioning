@@ -6,25 +6,25 @@
 
 To run through the full F1Tenth / RoboRacer software installation run
 
-```
+```bash
 ./install.bash --roboracer
 ```
 
 To select which steps to perform from a list, run the utility in interactive mode with
 
-```
+```bash
 ./install.bash -i
 ```
 
 or
 
-```
+```bash
 ./install.bash --interactive
 ```
 
 You will be presented with options like so
 
-```
+```bash
 Please select which steps you wish to run
 -----------------------------------------
 Would you like to run the VESC install step? [y/N] y
@@ -49,13 +49,13 @@ To run a particular step, step flags can be used. Here is a list of the currentl
 
 These are run like so
 
-```
+```bash
 ./install.bash --ros
 ```
 
 Only on step flag can be used at time, so
 
-```
+```bash
 ./install.bash --ros --slam
 ```
 
@@ -63,13 +63,13 @@ will result in an error.
 
 To see the full usage message in the terminal run
 
-```
+```bash
 ./install.bash -h
 ```
 
 or
 
-```
+```bash
 ./install.bash --help
 ```
 
@@ -77,7 +77,7 @@ and you will get a full help / usage message.
 
 Using `-h` or `--help` with also supercede all other arguments, so if you were to run
 
-```
+```bash
 ./install.bash -i --turtlebot --realsense -h
 ```
 

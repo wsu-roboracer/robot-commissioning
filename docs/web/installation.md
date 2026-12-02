@@ -33,3 +33,19 @@ This will perform the full RoboRacer software installation including the followi
 7. Installing OpenCV and related dependencies
 8. Installing ROS2 dependencies for the RealSense camera
 9. Setting up SLAM (Simultaneous Localisation and Mapping)
+
+Alternatively, the user can run the `boostrap.sh` script from their own computer for a single-step setup like so
+
+```sh
+./bootstrap.sh f1-wsu-XX@192.168.1.2XX --roboracer
+```
+
+for the full RoboRacer setup
+
+or
+
+```sh
+./bootstrap.sh f1-wsu-XX@192.168.1.2XX --interactive
+```
+
+for interactive mode.

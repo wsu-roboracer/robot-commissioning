@@ -194,7 +194,7 @@ run_scripts() {
     $realsense_patch_modules && run_step realsense-patch-modules
     $realsense && run_step realsense
     $opencv && run_step opencv
-    $realsense_ros && run_step realsense_ros
+    $realsense_ros && run_step realsense-ros
     $slam && run_step slam
     return 0
 }

@@ -4,13 +4,13 @@ With the motherboard flashed, the OS installed, and the robot connected to the n
 
 This can be performed on the user's own computer or directly to the RoboRacer car from the home directory or to anywhere the user desires on their own computer:
 
-```
+```bash
 git clone git@github.com:wsu-roboracer/robot-commissioning.git
 ```
 
 If this is performed on the user's own computer, they can run
 
-```
+```bash
 scp -r ./robot-commisioning f1-wsu-XX@192.168.1.2XX:~/
 ```
 
@@ -18,7 +18,7 @@ where XX is the robot's number set earlier from the directory containing the rep
 
 From the robot's terminal run
 
-```
+```bash
 ./install.bash --roboracer
 ```
 
@@ -33,3 +33,19 @@ This will perform the full RoboRacer software installation including the followi
 7. Installing OpenCV and related dependencies
 8. Installing ROS2 dependencies for the RealSense camera
 9. Setting up SLAM (Simultaneous Localisation and Mapping)
+
+Alternatively, the user can run the `boostrap.sh` script from their own computer for a single-step setup and installation like so
+
+```sh
+./bootstrap.sh f1-wsu-XX@192.168.1.2XX --roboracer
+```
+
+for the full RoboRacer setup
+
+or
+
+```sh
+./bootstrap.sh f1-wsu-XX@192.168.1.2XX --interactive
+```
+
+for interactive mode.

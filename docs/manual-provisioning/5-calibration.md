@@ -38,7 +38,7 @@ ros2 topic echo /odom
 If the user wishes to run the car at a consistent speed, this bash command can
 be run from the shell. Wheel speed is measured in m/s:
 
-```
+```sh
 ros2 topic pub /drive ackermann_msgs/msg/AckermannDriveStamped "{
     drive: {
         speed: 0.2,

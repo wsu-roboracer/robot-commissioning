@@ -195,6 +195,7 @@ run_scripts() {
     $opencv && run_step opencv
     $realsense_ros && run_step realsense-ros
     $slam && run_step slam
+    echo -e '\nInstall script completed successfully!' >&2
     return 0
 }
 
